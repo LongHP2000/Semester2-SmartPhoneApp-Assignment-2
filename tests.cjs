@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {duration,remaining,clock}=require('./timer.cjs');const {skyState}=require('./sky.cjs');
+test('duration units and invalid inputs',()=>{assert.equal(duration('5.30','Minutes'),330000);assert.equal(duration('0.01','Minutes'),1000);assert.equal(duration('1','Hours'),3600000);assert.equal(duration('2','Days'),172800000);assert.equal(duration('1.99','Minutes'),0);assert.equal(duration('-1','Days'),0);});
+test('countdown',()=>{assert.equal(remaining(10,11),0);assert.equal(clock(330000),'00:05:30');assert.equal(clock(1),'00:00:01');});
+test('local sky and motion',()=>{let t=h=>new Date(2026,11,1,h).getTime();assert.equal(skyState(t(12)).day,true);assert.equal(skyState(t(22)).day,false);assert.ok(skyState(t(15)+30000).x>skyState(t(15)+10000).x);assert.ok(skyState(t(22)+30000).x>skyState(t(22)+10000).x);assert.equal(skyState(t(22)+60000).x,skyState(t(22)).x);});
